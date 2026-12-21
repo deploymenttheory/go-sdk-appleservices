@@ -47,54 +47,14 @@ func (p *TCCConfigurationProfilePolicyServicesIdentityDict) Validate() error {
 // allowed values, ranges, formats and nested payload keys.
 func (p *TCCConfigurationProfilePolicyServices) Validate() error {
 	var errs []error
-	for i := range p.AddressBook {
-		if err := p.AddressBook[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("AddressBook", i, err))
-		}
-	}
-	for i := range p.Calendar {
-		if err := p.Calendar[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("Calendar", i, err))
-		}
-	}
-	for i := range p.Reminders {
-		if err := p.Reminders[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("Reminders", i, err))
-		}
-	}
-	for i := range p.Photos {
-		if err := p.Photos[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("Photos", i, err))
-		}
-	}
-	for i := range p.Camera {
-		if err := p.Camera[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("Camera", i, err))
-		}
-	}
-	for i := range p.Microphone {
-		if err := p.Microphone[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("Microphone", i, err))
-		}
-	}
 	for i := range p.Accessibility {
 		if err := p.Accessibility[i].Validate(); err != nil {
 			errs = append(errs, validate.Indexed("Accessibility", i, err))
 		}
 	}
-	for i := range p.PostEvent {
-		if err := p.PostEvent[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("PostEvent", i, err))
-		}
-	}
-	for i := range p.SystemPolicyAllFiles {
-		if err := p.SystemPolicyAllFiles[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("SystemPolicyAllFiles", i, err))
-		}
-	}
-	for i := range p.SystemPolicySysAdminFiles {
-		if err := p.SystemPolicySysAdminFiles[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("SystemPolicySysAdminFiles", i, err))
+	for i := range p.AddressBook {
+		if err := p.AddressBook[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("AddressBook", i, err))
 		}
 	}
 	for i := range p.AppleEvents {
@@ -102,9 +62,19 @@ func (p *TCCConfigurationProfilePolicyServices) Validate() error {
 			errs = append(errs, validate.Indexed("AppleEvents", i, err))
 		}
 	}
-	for i := range p.MediaLibrary {
-		if err := p.MediaLibrary[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("MediaLibrary", i, err))
+	for i := range p.BluetoothAlways {
+		if err := p.BluetoothAlways[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("BluetoothAlways", i, err))
+		}
+	}
+	for i := range p.Calendar {
+		if err := p.Calendar[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("Calendar", i, err))
+		}
+	}
+	for i := range p.Camera {
+		if err := p.Camera[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("Camera", i, err))
 		}
 	}
 	for i := range p.FileProviderPresence {
@@ -117,6 +87,31 @@ func (p *TCCConfigurationProfilePolicyServices) Validate() error {
 			errs = append(errs, validate.Indexed("ListenEvent", i, err))
 		}
 	}
+	for i := range p.MediaLibrary {
+		if err := p.MediaLibrary[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("MediaLibrary", i, err))
+		}
+	}
+	for i := range p.Microphone {
+		if err := p.Microphone[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("Microphone", i, err))
+		}
+	}
+	for i := range p.Photos {
+		if err := p.Photos[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("Photos", i, err))
+		}
+	}
+	for i := range p.PostEvent {
+		if err := p.PostEvent[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("PostEvent", i, err))
+		}
+	}
+	for i := range p.Reminders {
+		if err := p.Reminders[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("Reminders", i, err))
+		}
+	}
 	for i := range p.ScreenCapture {
 		if err := p.ScreenCapture[i].Validate(); err != nil {
 			errs = append(errs, validate.Indexed("ScreenCapture", i, err))
@@ -125,6 +120,21 @@ func (p *TCCConfigurationProfilePolicyServices) Validate() error {
 	for i := range p.SpeechRecognition {
 		if err := p.SpeechRecognition[i].Validate(); err != nil {
 			errs = append(errs, validate.Indexed("SpeechRecognition", i, err))
+		}
+	}
+	for i := range p.SystemPolicyAllFiles {
+		if err := p.SystemPolicyAllFiles[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("SystemPolicyAllFiles", i, err))
+		}
+	}
+	for i := range p.SystemPolicyAppBundles {
+		if err := p.SystemPolicyAppBundles[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("SystemPolicyAppBundles", i, err))
+		}
+	}
+	for i := range p.SystemPolicyAppData {
+		if err := p.SystemPolicyAppData[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("SystemPolicyAppData", i, err))
 		}
 	}
 	for i := range p.SystemPolicyDesktopFolder {
@@ -152,19 +162,9 @@ func (p *TCCConfigurationProfilePolicyServices) Validate() error {
 			errs = append(errs, validate.Indexed("SystemPolicyRemovableVolumes", i, err))
 		}
 	}
-	for i := range p.SystemPolicyAppBundles {
-		if err := p.SystemPolicyAppBundles[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("SystemPolicyAppBundles", i, err))
-		}
-	}
-	for i := range p.SystemPolicyAppData {
-		if err := p.SystemPolicyAppData[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("SystemPolicyAppData", i, err))
-		}
-	}
-	for i := range p.BluetoothAlways {
-		if err := p.BluetoothAlways[i].Validate(); err != nil {
-			errs = append(errs, validate.Indexed("BluetoothAlways", i, err))
+	for i := range p.SystemPolicySysAdminFiles {
+		if err := p.SystemPolicySysAdminFiles[i].Validate(); err != nil {
+			errs = append(errs, validate.Indexed("SystemPolicySysAdminFiles", i, err))
 		}
 	}
 	return errors.Join(errs...)

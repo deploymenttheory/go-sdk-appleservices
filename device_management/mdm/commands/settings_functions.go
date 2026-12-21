@@ -202,6 +202,12 @@ func (p *SettingsSettingsItemMaximumResidentUsers) Validate() error {
 	return errors.Join(errs...)
 }
 
+// Validate checks the payload against Apple's spec. SettingsSettingsItemSharedDeviceConfigurationAuthenticatedTemporarySession has no
+// constraints beyond its field types.
+func (p *SettingsSettingsItemSharedDeviceConfigurationAuthenticatedTemporarySession) Validate() error {
+	return nil
+}
+
 // Validate checks the payload against Apple's spec. SettingsSettingsItemSharedDeviceConfigurationAwaitUserConfiguration has no
 // constraints beyond its field types.
 func (p *SettingsSettingsItemSharedDeviceConfigurationAwaitUserConfiguration) Validate() error {
@@ -226,6 +232,11 @@ func (p *SettingsSettingsItemSharedDeviceConfiguration) Validate() error {
 	var errs []error
 	if err := validate.InList("Item", p.Item, []string{"SharedDeviceConfiguration"}); err != nil {
 		errs = append(errs, err)
+	}
+	if p.AuthenticatedTemporarySession != nil {
+		if err := p.AuthenticatedTemporarySession.Validate(); err != nil {
+			errs = append(errs, validate.Nested("AuthenticatedTemporarySession", err))
+		}
 	}
 	if p.AwaitUserConfiguration != nil {
 		if err := p.AwaitUserConfiguration.Validate(); err != nil {

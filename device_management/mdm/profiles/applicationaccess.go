@@ -607,9 +607,11 @@ type Applicationaccess struct {
 	//
 	// Default: true.
 	AllowRemoteAppPairing *bool `plist:"allowRemoteAppPairing,omitempty" json:"allowRemoteAppPairing,omitempty"`
-	// If `false`, the system disables remote screen observation by the Classroom app. Nest this key
-	// beneath `allowScreenShot` as a subrestriction. If `allowScreenShot` is `false`, the Classroom
-	// app doesn't observe remote screens. Requires a supervised device until iOS 13 and macOS 10.15.
+	// If `false`, the system denies remote screen observation by the Classroom app and turns off the
+	// Screen Sharing service on macOS. Active screen sharing sessions are stopped when this
+	// restriction is applied and users can't turn on Screen Sharing in System Settings. If
+	// `allowScreenShot` is `false`, the same behavior applies as remote screen observation requires
+	// `allowScreenShot` to be `true`. Requires a supervised device until iOS 13 and macOS 10.15.
 	// Allowed for user enrollments in macOS 12 and later.
 	//
 	// Default: true.

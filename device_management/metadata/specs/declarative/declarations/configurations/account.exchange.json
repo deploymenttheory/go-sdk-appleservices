@@ -37,7 +37,7 @@
       "title": "Enabled protocol types",
       "type": "\u003carray\u003e",
       "presence": "required",
-      "content": "The set of protocol types to enable on the Exchange server, in order of preference. This is an array of unique strings with possible values:\n\n- `EAS:` Exchange ActiveSync\n- `EWS:` Exchange Web Services\n\nIf the device supports one or more of the listed protocol types, it sets up an account for the first supported type.\n\nIf the device doesn't support any of the listed protocol types, it doesn't set up an account and the system reports an error.",
+      "content": "The set of protocol types to enable on the Exchange server, in order of preference. This is an array of unique strings with possible values:\n\n- `EAS:` Exchange ActiveSync\n- `EWS:` Exchange Web Services\n- `Graph:` Microsoft Graph\n\nIf the device supports one or more of the listed protocol types, it sets up an account for the first supported type.\n\nIf the device doesn't support any of the listed protocol types, it doesn't set up an account and the system reports an error.",
       "subkeys": [
         {
           "key": "EnabledProtocolTypesItem",
@@ -45,7 +45,8 @@
           "presence": "required",
           "rangelist": [
             "EAS",
-            "EWS"
+            "EWS",
+            "Graph"
           ]
         }
       ]

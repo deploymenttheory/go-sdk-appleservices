@@ -295,6 +295,10 @@ type DeviceInformationResponseQueryResponses struct {
 	TemporarySessionTimeout *int64 `plist:"TemporarySessionTimeout,omitempty" json:"TemporarySessionTimeout,omitempty"`
 	// If `true`, the device allows only temporary sessions.
 	TemporarySessionOnly *bool `plist:"TemporarySessionOnly,omitempty" json:"TemporarySessionOnly,omitempty"`
+	// If `true`, Authenticated Guest Mode is turned on.
+	AuthenticatedTemporarySession *bool `plist:"AuthenticatedTemporarySession,omitempty" json:"AuthenticatedTemporarySession,omitempty"`
+	// If `true`, the password of the Managed Apple Account is used as the device passcode.
+	UseManagedAccountPasswordAsDevicePasscode *bool `plist:"UseManagedAccountPasswordAsDevicePasscode,omitempty" json:"UseManagedAccountPasswordAsDevicePasscode,omitempty"`
 	// The list of domains that the device suggests on the Shared iPad login screen.
 	ManagedAppleIDDefaultDomains []string `plist:"ManagedAppleIDDefaultDomains,omitempty" json:"ManagedAppleIDDefaultDomains,omitempty"`
 	// The grace period for Shared iPad online authentication (in days). A value of `0` indicates that

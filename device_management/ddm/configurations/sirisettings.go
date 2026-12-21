@@ -11,6 +11,14 @@ type SiriSettings struct {
 	//
 	// Default: true.
 	Enabled *bool `plist:"Enabled,omitempty" json:"Enabled,omitempty"`
+	// If `false`, disables Siri Automatic Notes on any Apple Watch paired with an iPhone.
+	//
+	// Default: true.
+	AllowAutomaticNotes *bool `plist:"AllowAutomaticNotes,omitempty" json:"AllowAutomaticNotes,omitempty"`
+	// If `false`, disables Siri Live Rewind on any Apple Watch paired with an iPhone.
+	//
+	// Default: true.
+	AllowLiveRewind *bool `plist:"AllowLiveRewind,omitempty" json:"AllowLiveRewind,omitempty"`
 	// If `false`, disables the Siri AI specific features of Siri.
 	//
 	// Default: true.

@@ -31,8 +31,8 @@ type Extensiblesso struct {
 	ScreenLockedBehavior *ExtensiblessoScreenLockedBehavior `plist:"ScreenLockedBehavior,omitempty" json:"ScreenLockedBehavior,omitempty"`
 	// An array of bundle identifiers of apps that don't use SSO provided by this extension.
 	DeniedBundleIdentifiers []string `plist:"DeniedBundleIdentifiers,omitempty" json:"DeniedBundleIdentifiers,omitempty"`
-	// The Platform SSO authentication method the extension uses. Requires that the SSO Extension also
-	// supports the method.
+	// The Platform SSO authentication method the extension uses. Requires the SSO extension to also
+	// support the method.
 	AuthenticationMethod *ExtensiblessoAuthenticationMethod `plist:"AuthenticationMethod,omitempty" json:"AuthenticationMethod,omitempty"`
 	// The token this device uses for registration with Platform SSO. Use it for silent registration
 	// with the Identity Provider. Requires that `AuthenticationMethod` in `PlatformSSO` isn't empty.
@@ -80,8 +80,8 @@ type ExtensiblessoPlatformSSOAdditionalHTTPHeaders struct {
 // ExtensiblessoPlatformSSO is the PlatformSSO dictionary.
 // The dictionary to configure Platform SSO. Requires setting `Type` to `Redirect`.
 type ExtensiblessoPlatformSSO struct {
-	// The Platform SSO authentication method to use with the extension. Requires that the SSO
-	// Extension also support the method. `OpenID` is available in macOS 27 and later.
+	// The Platform SSO authentication method to use with the extension. Requires the SSO extension to
+	// also support the method. Allowed values:
 	AuthenticationMethod *ExtensiblessoPlatformSSOAuthenticationMethod `plist:"AuthenticationMethod,omitempty" json:"AuthenticationMethod,omitempty"`
 	// If `true`, the system uses the same signing and encryption keys for all users. Only supported on
 	// the device channel.
@@ -96,7 +96,7 @@ type ExtensiblessoPlatformSSO struct {
 	// Default: 64800.
 	LoginFrequency *int64 `plist:"LoginFrequency,omitempty" json:"LoginFrequency,omitempty"`
 	// Enables creating users at the Login Window with an `AuthenticationMethod` of either `Password`
-	// or `SmartCard`. Requires that `UseSharedDeviceKeys` is `true`.
+	// or `SmartCard`. Requires `UseSharedDeviceKeys` to be `true`.
 	//
 	// Default: false.
 	EnableCreateUserAtLogin *bool `plist:"EnableCreateUserAtLogin,omitempty" json:"EnableCreateUserAtLogin,omitempty"`
@@ -105,8 +105,8 @@ type ExtensiblessoPlatformSSO struct {
 	//
 	// Default: true.
 	EnableCreateFirstUserDuringSetup *bool `plist:"EnableCreateFirstUserDuringSetup,omitempty" json:"EnableCreateFirstUserDuringSetup,omitempty"`
-	// Enables using identity provider accounts at authorization prompts. Requires that
-	// `UseSharedDeviceKeys` is `true`. The system assigns groups using `AdministratorGroups`,
+	// Enables using identity provider accounts at authorization prompts. Requires
+	// `UseSharedDeviceKeys` to be `true`. The system assigns groups using `AdministratorGroups`,
 	// `AdditionalGroups`, or `AuthorizationGroups`.
 	//
 	// Default: false.
@@ -182,9 +182,10 @@ type ExtensiblessoPlatformSSO struct {
 	//
 	// Default: false.
 	TemporarySessionQuickLogin *bool `plist:"TemporarySessionQuickLogin,omitempty" json:"TemporarySessionQuickLogin,omitempty"`
-	// If `true`, the system enables the PlatformSSO registration process during Setup Assistant on
-	// devices running macOS 26 and later. Set this key to `true` when configuring PlatformSSO before
-	// enrollment using the `com.apple.psso.required` error response.
+	// If `true`, the system enables the Platform SSO registration process during Setup Assistant on
+	// devices running macOS 26 and later. Set this key to `true` when you use the
+	// `com.apple.psso.required` error response to configure Platform SSO before enrollment. Requires
+	// `UseSharedDeviceKeys` to be `true`.
 	//
 	// Default: false.
 	EnableRegistrationDuringSetup *bool `plist:"EnableRegistrationDuringSetup,omitempty" json:"EnableRegistrationDuringSetup,omitempty"`

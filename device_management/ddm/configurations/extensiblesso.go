@@ -64,7 +64,7 @@ type ExtensibleSsoPlatformSSOUserCreationTokenToUserMapping struct {
 // Settings for creating new users via Platform SSO.
 type ExtensibleSsoPlatformSSOUserCreation struct {
 	// Enables creating users at the Login Window with an `AuthenticationMethod` of either `Password`
-	// or `SmartCard`. Requires that `UseSharedDeviceKeys` is `true`.
+	// or `SmartCard`. Requires `UseSharedDeviceKeys` to be `true`.
 	//
 	// Default: false.
 	EnableAtLogin *bool `plist:"EnableAtLogin,omitempty" json:"EnableAtLogin,omitempty"`
@@ -73,9 +73,9 @@ type ExtensibleSsoPlatformSSOUserCreation struct {
 	//
 	// Default: true.
 	EnableFirstUserDuringSetup *bool `plist:"EnableFirstUserDuringSetup,omitempty" json:"EnableFirstUserDuringSetup,omitempty"`
-	// If `true`, the system enables the PlatformSSO registration process during Setup Assistant on
-	// devices running macOS 26 and later. Set this key to `true` when configuring PlatformSSO before
-	// enrollment using the `com.apple.psso.required` error response.
+	// If `true`, the system enables the Platform SSO registration process during Setup Assistant. Set
+	// this key to `true` when you use the `com.apple.psso.required` error response to configure
+	// Platform SSO before enrollment. Requires `UseSharedDeviceKeys` to be `true`.
 	//
 	// Default: false.
 	EnableRegistrationDuringSetup *bool `plist:"EnableRegistrationDuringSetup,omitempty" json:"EnableRegistrationDuringSetup,omitempty"`
@@ -107,8 +107,8 @@ type ExtensibleSsoPlatformSSOAuthorizationAuthorizationGroups struct {
 // ExtensibleSsoPlatformSSOAuthorization is the Authorization dictionary.
 // Settings for authorization prompts and group management.
 type ExtensibleSsoPlatformSSOAuthorization struct {
-	// Enables using identity provider accounts at authorization prompts. Requires that
-	// `UseSharedDeviceKeys` is `true`. The system assigns groups using `AdministratorGroups`,
+	// Enables using identity provider accounts at authorization prompts. Requires
+	// `UseSharedDeviceKeys` to be `true`. The system assigns groups using `AdministratorGroups`,
 	// `AdditionalGroups`, or `AuthorizationGroups`.
 	//
 	// Default: false.
@@ -129,19 +129,20 @@ type ExtensibleSsoPlatformSSOAuthorization struct {
 // Settings for Access Key authentication.
 type ExtensibleSsoPlatformSSOAccessKey struct {
 	// The reader group identifier for use with the `AccessKey`. The value needs to match the
-	// configured access key. Required if `UserCreation.AuthenticationMethods` contains `AccessKey`.
+	// configured access key. Required if `UserCreation.NewUserAuthenticationMethods` contains
+	// `AccessKey`.
 	ReaderGroupIdentifier []byte `plist:"ReaderGroupIdentifier,omitempty" json:"ReaderGroupIdentifier,omitempty"`
 	// The identifier of an asset declaration that contains the identity to use as the Terminal
 	// identity of the Access Key. The Access Key needs to trust the identity. Required if
-	// `UserCreation.AuthenticationMethods` includes `AccessKey`.
+	// `UserCreation.NewUserAuthenticationMethods` includes `AccessKey`.
 	//
 	// Allowed asset types: com.apple.asset.credential.identity, com.apple.asset.credential.scep, com.apple.asset.credential.acme.
 	TerminalIdentityAssetReference *string `plist:"TerminalIdentityAssetReference,omitempty" json:"TerminalIdentityAssetReference,omitempty"`
 	// The identifier of an asset declaration that contains the certificate for the issuer certificate
 	// of the `Terminal` identity of the access key. Other specifications refer to the key as the
 	// "Reader CA Public Key". The key must be an elliptic curve key. Required if
-	// `UserCreation.AuthenticationMethods` includes `AccessKey`. The issuer of the Terminal identity
-	// of the access key needs to match this certificate, otherwise the device fails the
+	// `UserCreation.NewUserAuthenticationMethods` includes `AccessKey`. The issuer of the Terminal
+	// identity of the access key needs to match this certificate, otherwise the device fails the
 	// authentication.
 	//
 	// Allowed asset types: com.apple.asset.credential.certificate.
@@ -183,8 +184,8 @@ type ExtensibleSsoPlatformSSOPolicies struct {
 // Settings for web authentication behavior.
 type ExtensibleSsoPlatformSSOWebAuthentication struct {
 	// The set of allowed hosts that the system can load in the PSSO web view. Required if
-	// `AuthenticationMethod` is set to `OpenID`, or `UserCreation.AuthenticationMethods` contains
-	// `OpenID`.
+	// `AuthenticationMethod` is set to `OpenID`, or `UserCreation.NewUserAuthenticationMethods`
+	// contains `OpenID`.
 	URLAllowList []string `plist:"URLAllowList,omitempty" json:"URLAllowList,omitempty"`
 	// If `true`, the system detects the password during web authentication and synchronizes it to the
 	// local account password for the user.
@@ -207,8 +208,8 @@ type ExtensibleSsoPlatformSSOAdditionalHTTPHeaders struct {
 // ExtensibleSsoPlatformSSO is the PlatformSSO dictionary.
 // The dictionary to configure Platform SSO.
 type ExtensibleSsoPlatformSSO struct {
-	// The Platform SSO authentication method to use with the extension. Requires that the SSO
-	// Extension also support the method.
+	// The Platform SSO authentication method to use with the extension. Requires the SSO extension to
+	// also support the method. Allowed values:
 	AuthenticationMethod *ExtensibleSsoPlatformSSOAuthenticationMethod `plist:"AuthenticationMethod,omitempty" json:"AuthenticationMethod,omitempty"`
 	// The token this device uses for registration with Platform SSO. Use it for silent registration
 	// with the Identity Provider. Requires that `AuthenticationMethod` in `PlatformSSO` isn't empty.
