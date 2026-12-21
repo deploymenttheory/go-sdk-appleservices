@@ -51,45 +51,51 @@ type TCCConfigurationProfilePolicyServicesIdentityDict struct {
 // A dictionary whose keys are limited to the privacy policy control services. In the case of
 // conflicting specifications, the most restrictive setting (deny) is used.
 type TCCConfigurationProfilePolicyServices struct {
-	// Specifies the policies for contact information managed by the Contacts.app.
-	AddressBook []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"AddressBook,omitempty" json:"AddressBook,omitempty"`
-	// Specifies the policies for calendar information managed by the Calendar.app.
-	Calendar []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Calendar,omitempty" json:"Calendar,omitempty"`
-	// Specifies the policies for reminders information managed by the Reminders app.
-	Reminders []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Reminders,omitempty" json:"Reminders,omitempty"`
-	// The pictures managed by the Photos app in `~/Pictures/.photoslibrary`.
-	Photos []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Photos,omitempty" json:"Photos,omitempty"`
-	// A system camera. A profile can't grant access to the camera; it can only deny it.
-	Camera []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Camera,omitempty" json:"Camera,omitempty"`
-	// A system microphone. A profile can't grant access to the microphone; it can only deny it.
-	Microphone []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Microphone,omitempty" json:"Microphone,omitempty"`
 	// Specifies the policies for the app via the Accessibility subsystem. In macOS 27.0, the device
 	// shows a non-blocking notification for each application when this setting is applied, and it
-	// allows the user to make changes to the setting in the System Settings app.
+	// allows the user to make changes to the setting in the System Settings app. In macOS 27.3, the
+	// device shows a non-blocking notification for each application when this setting is applied, and
+	// it prevents the user from making changes to the setting in the System Settings app.
 	Accessibility []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Accessibility,omitempty" json:"Accessibility,omitempty"`
-	// Specifies the policies for the application to use CoreGraphics APIs to send CGEvents to the
-	// system event stream.
-	PostEvent []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"PostEvent,omitempty" json:"PostEvent,omitempty"`
-	// Allows the application access to all protected files, including system administration files.
-	SystemPolicyAllFiles []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyAllFiles,omitempty" json:"SystemPolicyAllFiles,omitempty"`
-	// Allows the application access to some files used in system administration.
-	SystemPolicySysAdminFiles []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicySysAdminFiles,omitempty" json:"SystemPolicySysAdminFiles,omitempty"`
+	// Specifies the policies for contact information managed by the Contacts.app.
+	AddressBook []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"AddressBook,omitempty" json:"AddressBook,omitempty"`
 	// Specifies the policies for the app sending restricted AppleEvents to another process.
 	AppleEvents []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"AppleEvents,omitempty" json:"AppleEvents,omitempty"`
-	// Allows the application to access Apple Music, music and video activity, and the media library.
-	MediaLibrary []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"MediaLibrary,omitempty" json:"MediaLibrary,omitempty"`
+	// Specifies the policies for the app to access Bluetooth devices.
+	BluetoothAlways []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"BluetoothAlways,omitempty" json:"BluetoothAlways,omitempty"`
+	// Specifies the policies for calendar information managed by the Calendar.app.
+	Calendar []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Calendar,omitempty" json:"Calendar,omitempty"`
+	// A system camera. A profile can't grant access to the camera; it can only deny it.
+	Camera []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Camera,omitempty" json:"Camera,omitempty"`
 	// Allows a File Provider application to know when the user is using files managed by the File
 	// Provider.
 	FileProviderPresence []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"FileProviderPresence,omitempty" json:"FileProviderPresence,omitempty"`
 	// Allows the application to use CoreGraphics and HID APIs to listen to (receive) CGEvents and HID
 	// events from all processes. A profile can't grant access to these events; it can only deny it.
 	ListenEvent []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"ListenEvent,omitempty" json:"ListenEvent,omitempty"`
+	// Allows the application to access Apple Music, music and video activity, and the media library.
+	MediaLibrary []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"MediaLibrary,omitempty" json:"MediaLibrary,omitempty"`
+	// A system microphone. A profile can't grant access to the microphone; it can only deny it.
+	Microphone []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Microphone,omitempty" json:"Microphone,omitempty"`
+	// The pictures managed by the Photos app in `~/Pictures/.photoslibrary`.
+	Photos []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Photos,omitempty" json:"Photos,omitempty"`
+	// Specifies the policies for the application to use CoreGraphics APIs to send CGEvents to the
+	// system event stream.
+	PostEvent []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"PostEvent,omitempty" json:"PostEvent,omitempty"`
+	// Specifies the policies for reminders information managed by the Reminders app.
+	Reminders []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"Reminders,omitempty" json:"Reminders,omitempty"`
 	// Allows the application to capture (read) the contents of the system display. A profile can't
 	// grant access to the contents; it can only deny it.
 	ScreenCapture []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"ScreenCapture,omitempty" json:"ScreenCapture,omitempty"`
 	// Allows the application to use the system Speech Recognition facility and to send speech data to
 	// Apple.
 	SpeechRecognition []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SpeechRecognition,omitempty" json:"SpeechRecognition,omitempty"`
+	// Allows the application access to all protected files, including system administration files.
+	SystemPolicyAllFiles []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyAllFiles,omitempty" json:"SystemPolicyAllFiles,omitempty"`
+	// Allows the application to update or delete other apps.
+	SystemPolicyAppBundles []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyAppBundles,omitempty" json:"SystemPolicyAppBundles,omitempty"`
+	// Specifies the policies for the app to access the data of other apps.
+	SystemPolicyAppData []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyAppData,omitempty" json:"SystemPolicyAppData,omitempty"`
 	// Allows the application to access files in the user's Desktop folder.
 	SystemPolicyDesktopFolder []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyDesktopFolder,omitempty" json:"SystemPolicyDesktopFolder,omitempty"`
 	// Allows the application to access files in the user's Documents folder.
@@ -100,10 +106,6 @@ type TCCConfigurationProfilePolicyServices struct {
 	SystemPolicyNetworkVolumes []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyNetworkVolumes,omitempty" json:"SystemPolicyNetworkVolumes,omitempty"`
 	// Allows the application to access files on removable volumes.
 	SystemPolicyRemovableVolumes []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyRemovableVolumes,omitempty" json:"SystemPolicyRemovableVolumes,omitempty"`
-	// Allows the application to update or delete other apps.
-	SystemPolicyAppBundles []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyAppBundles,omitempty" json:"SystemPolicyAppBundles,omitempty"`
-	// Specifies the policies for the app to access the data of other apps.
-	SystemPolicyAppData []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicyAppData,omitempty" json:"SystemPolicyAppData,omitempty"`
-	// Specifies the policies for the app to access Bluetooth devices.
-	BluetoothAlways []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"BluetoothAlways,omitempty" json:"BluetoothAlways,omitempty"`
+	// Allows the application access to some files used in system administration.
+	SystemPolicySysAdminFiles []TCCConfigurationProfilePolicyServicesIdentityDict `plist:"SystemPolicySysAdminFiles,omitempty" json:"SystemPolicySysAdminFiles,omitempty"`
 }

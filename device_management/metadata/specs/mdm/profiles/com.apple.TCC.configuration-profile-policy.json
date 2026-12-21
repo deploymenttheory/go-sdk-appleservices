@@ -31,6 +31,106 @@
       "content": "A dictionary whose keys are limited to the privacy policy control services.  In the case of conflicting specifications, the most restrictive setting (deny) is used.",
       "subkeys": [
         {
+          "key": "Accessibility",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Specifies the policies for the app via the Accessibility subsystem. In macOS 27.0, the device shows a non-blocking notification for each application when this setting is applied, and it allows the user to make changes to the setting in the System Settings app. In macOS 27.3, the device shows a non-blocking notification for each application when this setting is applied, and it prevents the user from making changes to the setting in the System Settings app.\n\nDeprecated: use the `Privacy` key in the declarative management `com.apple.configuration.app.settings` configuration.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ],
+          "supportedOS": {
+            "macOS": {
+              "deprecated": "27.0"
+            }
+          }
+        },
+        {
           "key": "AddressBook",
           "type": "\u003carray\u003e",
           "presence": "optional",
@@ -126,200 +226,206 @@
           ]
         },
         {
+          "key": "AppleEvents",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Specifies the policies for the app sending restricted AppleEvents to another process.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "BluetoothAlways",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Specifies the policies for the app to access Bluetooth devices.\n\nDeprecated: use the `Privacy` key in the declarative management `com.apple.configuration.app.settings` configuration.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ],
+          "supportedOS": {
+            "macOS": {
+              "introduced": "11.0",
+              "deprecated": "27.0"
+            }
+          }
+        },
+        {
           "key": "Calendar",
           "type": "\u003carray\u003e",
           "presence": "optional",
           "content": "Specifies the policies for calendar information managed by the Calendar.app.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "Reminders",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Specifies the policies for reminders information managed by the Reminders app.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "Photos",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "The pictures managed by the Photos app in `~/Pictures/.photoslibrary`.",
           "subkeytype": "Identity",
           "subkeys": [
             {
@@ -507,686 +613,6 @@
           "supportedOS": {
             "macOS": {
               "deprecated": "27.0"
-            }
-          }
-        },
-        {
-          "key": "Microphone",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "A system microphone. A profile can't grant access to the microphone; it can only deny it.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ],
-          "supportedOS": {
-            "macOS": {
-              "deprecated": "27.0"
-            }
-          }
-        },
-        {
-          "key": "Accessibility",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Specifies the policies for the app via the Accessibility subsystem. In macOS 27.0, the device shows a non-blocking notification for each application when this setting is applied, and it allows the user to make changes to the setting in the System Settings app.\n\nDeprecated: use the `Privacy` key in the declarative management `com.apple.configuration.app.settings` configuration.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ],
-          "supportedOS": {
-            "macOS": {
-              "deprecated": "27.0"
-            }
-          }
-        },
-        {
-          "key": "PostEvent",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Specifies the policies for the application to use CoreGraphics APIs to send CGEvents to the system event stream.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "SystemPolicyAllFiles",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Allows the application access to all protected files, including system administration files.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "SystemPolicySysAdminFiles",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Allows the application access to some files used in system administration.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "AppleEvents",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Specifies the policies for the app sending restricted AppleEvents to another process.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "key": "MediaLibrary",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Allows the application to access Apple Music, music and video activity, and the media library.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ],
-          "supportedOS": {
-            "macOS": {
-              "introduced": "10.15"
             }
           }
         },
@@ -1391,6 +817,491 @@
           }
         },
         {
+          "key": "MediaLibrary",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Allows the application to access Apple Music, music and video activity, and the media library.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ],
+          "supportedOS": {
+            "macOS": {
+              "introduced": "10.15"
+            }
+          }
+        },
+        {
+          "key": "Microphone",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "A system microphone. A profile can't grant access to the microphone; it can only deny it.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ],
+          "supportedOS": {
+            "macOS": {
+              "deprecated": "27.0"
+            }
+          }
+        },
+        {
+          "key": "Photos",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "The pictures managed by the Photos app in `~/Pictures/.photoslibrary`.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "PostEvent",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Specifies the policies for the application to use CoreGraphics APIs to send CGEvents to the system event stream.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "Reminders",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Specifies the policies for reminders information managed by the Reminders app.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ]
+        },
+        {
           "key": "ScreenCapture",
           "type": "\u003carray\u003e",
           "presence": "optional",
@@ -1588,6 +1499,301 @@
             "macOS": {
               "introduced": "10.15",
               "deprecated": "27.0"
+            }
+          }
+        },
+        {
+          "key": "SystemPolicyAllFiles",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Allows the application access to all protected files, including system administration files.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "SystemPolicyAppBundles",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Allows the application to update or delete other apps.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ],
+          "supportedOS": {
+            "macOS": {
+              "introduced": "13.0"
+            }
+          }
+        },
+        {
+          "key": "SystemPolicyAppData",
+          "type": "\u003carray\u003e",
+          "presence": "optional",
+          "content": "Specifies the policies for the app to access the data of other apps.",
+          "subkeytype": "Identity",
+          "subkeys": [
+            {
+              "key": "IdentityDict",
+              "type": "\u003cdictionary\u003e",
+              "content": "A dictionary listing apps and the privacy policy to apply to them.",
+              "subkeys": [
+                {
+                  "key": "Identifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
+                },
+                {
+                  "key": "IdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
+                },
+                {
+                  "key": "CodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "required",
+                  "content": "Obtain this value by running `codesign -display -r -`."
+                },
+                {
+                  "key": "StaticCode",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "default": false,
+                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
+                },
+                {
+                  "key": "Allowed",
+                  "type": "\u003cboolean\u003e",
+                  "presence": "optional",
+                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
+                },
+                {
+                  "key": "Authorization",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "Allow",
+                    "Deny",
+                    "AllowStandardUserToSetSystemService"
+                  ],
+                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
+                  "supportedOS": {
+                    "macOS": {
+                      "introduced": "11.0"
+                    }
+                  }
+                },
+                {
+                  "key": "Comment",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "Not used."
+                },
+                {
+                  "key": "AEReceiverIdentifier",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverIdentifierType",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "bundleID",
+                    "path"
+                  ],
+                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
+                },
+                {
+                  "key": "AEReceiverCodeRequirement",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
+                }
+              ]
+            }
+          ],
+          "supportedOS": {
+            "macOS": {
+              "introduced": "14.0"
             }
           }
         },
@@ -2092,10 +2298,10 @@
           }
         },
         {
-          "key": "SystemPolicyAppBundles",
+          "key": "SystemPolicySysAdminFiles",
           "type": "\u003carray\u003e",
           "presence": "optional",
-          "content": "Allows the application to update or delete other apps.",
+          "content": "Allows the application access to some files used in system administration.",
           "subkeytype": "Identity",
           "subkeys": [
             {
@@ -2184,213 +2390,7 @@
                 }
               ]
             }
-          ],
-          "supportedOS": {
-            "macOS": {
-              "introduced": "13.0"
-            }
-          }
-        },
-        {
-          "key": "SystemPolicyAppData",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Specifies the policies for the app to access the data of other apps.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ],
-          "supportedOS": {
-            "macOS": {
-              "introduced": "14.0"
-            }
-          }
-        },
-        {
-          "key": "BluetoothAlways",
-          "type": "\u003carray\u003e",
-          "presence": "optional",
-          "content": "Specifies the policies for the app to access Bluetooth devices.\n\nDeprecated: use the `Privacy` key in the declarative management `com.apple.configuration.app.settings` configuration.",
-          "subkeytype": "Identity",
-          "subkeys": [
-            {
-              "key": "IdentityDict",
-              "type": "\u003cdictionary\u003e",
-              "content": "A dictionary listing apps and the privacy policy to apply to them.",
-              "subkeys": [
-                {
-                  "key": "Identifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "The bundle ID or installation path of the binary.\n\n\u003e Note:\n\u003e This value is case-sensitive."
-                },
-                {
-                  "key": "IdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of identifier value. Application bundles must be identified by bundle ID. Nonbundled binaries must be identified by installation path. Helper tools embedded within an application bundle automatically inherit the permissions of their enclosing app bundle."
-                },
-                {
-                  "key": "CodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "required",
-                  "content": "Obtain this value by running `codesign -display -r -`."
-                },
-                {
-                  "key": "StaticCode",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "default": false,
-                  "content": "If `true`, statically validate the code requirement. Used only if the process invalidates its dynamic code signature."
-                },
-                {
-                  "key": "Allowed",
-                  "type": "\u003cboolean\u003e",
-                  "presence": "optional",
-                  "content": "If `true`, access is granted; otherwise, the process doesn't have access. The user isn't prompted and can't change this value.\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both."
-                },
-                {
-                  "key": "Authorization",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "Allow",
-                    "Deny",
-                    "AllowStandardUserToSetSystemService"
-                  ],
-                  "content": "The `Authorization` key is an optional replacement for the `Allowed` key, which has one of the following possible values:\n\n- `Allow`: Equivalent to a `true` value for the `Allowed` key\n- `Deny`: Equivalent to a `false` value for the `Allowed` key\n- `AllowStandardUserToSetSystemService`: Allows a standard (non-admin) user to configure the permissions for the specified app in the Privacy preferences for services that otherwise require admin authorization; only valid for the `ListenEvent` and `ScreenCapture` services\n\n\u003e Note:\n\u003e Every payload needs to include either `Authorization` or `Allowed`, but not both.",
-                  "supportedOS": {
-                    "macOS": {
-                      "introduced": "11.0"
-                    }
-                  }
-                },
-                {
-                  "key": "Comment",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "Not used."
-                },
-                {
-                  "key": "AEReceiverIdentifier",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The identifier of the process receiving an AppleEvent sent by the Identifier process. This identifier is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverIdentifierType",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "rangelist": [
-                    "bundleID",
-                    "path"
-                  ],
-                  "content": "The type of AEReceiverIdentifier value, either `bundleID` or `path`. This setting is required for AppleEvents service; not valid for other services."
-                },
-                {
-                  "key": "AEReceiverCodeRequirement",
-                  "type": "\u003cstring\u003e",
-                  "presence": "optional",
-                  "content": "The code requirement for the receiving binary. This code requirement is required for AppleEvents service; not valid for other services."
-                }
-              ]
-            }
-          ],
-          "supportedOS": {
-            "macOS": {
-              "introduced": "11.0",
-              "deprecated": "27.0"
-            }
-          }
+          ]
         }
       ]
     }

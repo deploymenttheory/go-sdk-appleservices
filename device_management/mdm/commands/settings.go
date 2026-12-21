@@ -273,6 +273,19 @@ type SettingsSettingsItemMaximumResidentUsers struct {
 	MaximumResidentUsers int64 `plist:"MaximumResidentUsers" json:"MaximumResidentUsers"`
 }
 
+// SettingsSettingsItemSharedDeviceConfigurationAuthenticatedTemporarySession is the AuthenticatedTemporarySession dictionary.
+// A dictionary that contains settings for the Authenticated Guest Mode. When turned on, a user can
+// log in with their Managed Apple Account during a temporary session. The system removes the
+// session data when the user logs out.
+type SettingsSettingsItemSharedDeviceConfigurationAuthenticatedTemporarySession struct {
+	// If `true`, the Shared iPad turns on Authenticated Guest Mode.
+	Enabled bool `plist:"Enabled" json:"Enabled"`
+	// If `true`, the device uses the password of the Managed Apple Account as the device passcode
+	// during Authenticated Guest Mode. This setting only supports Managed Apple Accounts that use
+	// native authentication, not federated authentication.
+	UseManagedAccountPasswordAsDevicePasscode *bool `plist:"UseManagedAccountPasswordAsDevicePasscode,omitempty" json:"UseManagedAccountPasswordAsDevicePasscode,omitempty"`
+}
+
 // SettingsSettingsItemSharedDeviceConfigurationAwaitUserConfiguration is the AwaitUserConfiguration dictionary.
 // If enabled, the Shared iPad device enters Setup Assistant after the user triggers a login. The
 // MDM server has a chance to configure the device and user. After configuration, the server needs
@@ -319,6 +332,10 @@ type SettingsSettingsItemSharedDeviceConfiguration struct {
 	//
 	// Default: false.
 	TemporarySessionOnly *bool `plist:"TemporarySessionOnly,omitempty" json:"TemporarySessionOnly,omitempty"`
+	// A dictionary that contains settings for the Authenticated Guest Mode. When turned on, a user can
+	// log in with their Managed Apple Account during a temporary session. The system removes the
+	// session data when the user logs out.
+	AuthenticatedTemporarySession *SettingsSettingsItemSharedDeviceConfigurationAuthenticatedTemporarySession `plist:"AuthenticatedTemporarySession,omitempty" json:"AuthenticatedTemporarySession,omitempty"`
 	// A list of domains that the Shared iPad login screen displays. The user can pick a domain from
 	// the list to complete their Managed Apple Account.
 	ManagedAppleIDDefaultDomains []string `plist:"ManagedAppleIDDefaultDomains,omitempty" json:"ManagedAppleIDDefaultDomains,omitempty"`

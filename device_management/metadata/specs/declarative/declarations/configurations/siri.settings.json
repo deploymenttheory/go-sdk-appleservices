@@ -34,6 +34,59 @@
       "combinetype": "boolean-and",
       "content": "If `false`, disables Siri.",
       "supportedOS": {
+        "iOS": {},
+        "watchOS": {
+          "introduced": "n/a"
+        }
+      }
+    },
+    {
+      "key": "AllowAutomaticNotes",
+      "title": "Allow Automatic Siri Notes",
+      "type": "\u003cboolean\u003e",
+      "presence": "optional",
+      "default": true,
+      "combinetype": "boolean-and",
+      "content": "If `false`, disables Siri Automatic Notes on any Apple Watch paired with an iPhone.\n\n\u003e Note:\n\u003e The feature this restriction controls is only available in beta releases. The feature isn't available in the public 27.3 release.",
+      "supportedOS": {
+        "iOS": {
+          "introduced": "27.3"
+        },
+        "macOS": {
+          "introduced": "n/a"
+        },
+        "tvOS": {
+          "introduced": "n/a"
+        },
+        "visionOS": {
+          "introduced": "n/a"
+        },
+        "watchOS": {
+          "introduced": "n/a"
+        }
+      }
+    },
+    {
+      "key": "AllowLiveRewind",
+      "title": "Allow Live Rewind",
+      "type": "\u003cboolean\u003e",
+      "presence": "optional",
+      "default": true,
+      "combinetype": "boolean-and",
+      "content": "If `false`, disables Siri Live Rewind on any Apple Watch paired with an iPhone.\n\n\u003e Note:\n\u003e The feature this restriction controls is only available in beta releases. The feature isn't available in the public 27.3 release.",
+      "supportedOS": {
+        "iOS": {
+          "introduced": "27.3"
+        },
+        "macOS": {
+          "introduced": "n/a"
+        },
+        "tvOS": {
+          "introduced": "n/a"
+        },
+        "visionOS": {
+          "introduced": "n/a"
+        },
         "watchOS": {
           "introduced": "n/a"
         }
@@ -74,6 +127,7 @@
       "combinetype": "boolean-and",
       "content": "If `false`, disables Siri user-generated content.",
       "supportedOS": {
+        "iOS": {},
         "macOS": {
           "introduced": "n/a"
         },
@@ -94,6 +148,7 @@
       "combinetype": "boolean-and",
       "content": "If `false`, disables Siri while locked.",
       "supportedOS": {
+        "iOS": {},
         "macOS": {
           "introduced": "n/a"
         },
@@ -114,6 +169,7 @@
       "combinetype": "boolean-or",
       "content": "If `true`, forces Siri profanity filter.",
       "supportedOS": {
+        "iOS": {},
         "tvOS": {
           "introduced": "n/a"
         },

@@ -21,6 +21,7 @@ var ByDeclarationType = map[string]func() ddm.DeclarationPayload{
 	"com.apple.configuration.app.managed":                         func() ddm.DeclarationPayload { return new(AppManaged) },
 	"com.apple.configuration.app.settings":                        func() ddm.DeclarationPayload { return new(AppSettings) },
 	"com.apple.configuration.audio-accessory.settings":            func() ddm.DeclarationPayload { return new(AudioAccessorySettings) },
+	"com.apple.configuration.battery.settings":                    func() ddm.DeclarationPayload { return new(BatterySettings) },
 	"com.apple.configuration.content-cache.settings":              func() ddm.DeclarationPayload { return new(ContentCacheSettings) },
 	"com.apple.configuration.diskmanagement.settings":             func() ddm.DeclarationPayload { return new(DiskmanagementSettings) },
 	"com.apple.configuration.extensible-sso":                      func() ddm.DeclarationPayload { return new(ExtensibleSso) },

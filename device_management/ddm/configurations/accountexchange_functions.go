@@ -19,7 +19,7 @@ func (p *AccountExchange) Validate() error {
 		errs = append(errs, validate.Required("EnabledProtocolTypes"))
 	}
 	for i := range p.EnabledProtocolTypes {
-		if err := validate.InList("EnabledProtocolTypes", p.EnabledProtocolTypes[i], []string{"EAS", "EWS"}); err != nil {
+		if err := validate.InList("EnabledProtocolTypes", p.EnabledProtocolTypes[i], []string{"EAS", "EWS", "Graph"}); err != nil {
 			errs = append(errs, err)
 		}
 	}

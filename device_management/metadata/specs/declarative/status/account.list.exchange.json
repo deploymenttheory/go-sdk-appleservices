@@ -68,6 +68,118 @@
               "content": "The name of the account."
             },
             {
+              "key": "protocol-type",
+              "title": "Exchange protocol type",
+              "type": "\u003cstring\u003e",
+              "presence": "optional",
+              "rangelist": [
+                "EAS",
+                "EWS",
+                "Graph"
+              ],
+              "content": "The protocol the account uses to communicate with the Exchange server, with the following possible values:\n\n- `EAS`: Exchange ActiveSync\n- `EWS`: Exchange Web Services\n- `Graph`: Microsoft Graph API",
+              "supportedOS": {
+                "iOS": {
+                  "introduced": "27.3"
+                },
+                "macOS": {
+                  "introduced": "27.3"
+                },
+                "visionOS": {
+                  "introduced": "27.3"
+                }
+              }
+            },
+            {
+              "key": "graph-migration-state",
+              "title": "Graph migration state",
+              "type": "\u003cdictionary\u003e",
+              "presence": "optional",
+              "content": "The state of this account's data migration from Exchange Web Services to the Microsoft Graph API. Each key is only present when the device reports a migration state for the corresponding data.",
+              "subkeytype": "GraphMigrationState",
+              "subkeys": [
+                {
+                  "key": "mail",
+                  "title": "Mail migration state",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "eligible",
+                    "converting",
+                    "syncing",
+                    "migrated",
+                    "skipped",
+                    "failed"
+                  ],
+                  "content": "The state of this account's Mail data migration, which has the following values:\n\n- `eligible`: The account is eligible to migrate, and the migration hasn't started.\n- `converting`: The account is offline while the device converts its data in place.\n- `syncing`: The device is synchronizing the account with the Microsoft Graph API.\n- `migrated`: The migration completed successfully.\n- `skipped`: The account has no data to convert, so the migration can't run.\n- `failed`: The migration failed, and the device re-downloads the account's data."
+                },
+                {
+                  "key": "contacts",
+                  "title": "Contacts migration state",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "eligible",
+                    "converting",
+                    "syncing",
+                    "migrated",
+                    "skipped",
+                    "failed"
+                  ],
+                  "content": "The state of this account's Contacts data migration, which has the following values:\n\n- `eligible`: The account is eligible to migrate, and the migration hasn't started.\n- `converting`: The account is offline while the device converts its data in place.\n- `syncing`: The device is synchronizing the account with the Microsoft Graph API.\n- `migrated`: The migration completed successfully.\n- `skipped`: The account has no data to convert, so the migration can't run.\n- `failed`: The migration failed, and the device re-downloads the account's data."
+                },
+                {
+                  "key": "other",
+                  "title": "Other data migration state",
+                  "type": "\u003cstring\u003e",
+                  "presence": "optional",
+                  "rangelist": [
+                    "eligible",
+                    "converting",
+                    "syncing",
+                    "migrated",
+                    "skipped",
+                    "failed"
+                  ],
+                  "content": "The state of this account's Calendars, Reminders, and Notes data migration, which has the following values:\n\n- `eligible`: The account is eligible to migrate, and the migration hasn't started.\n- `converting`: The account is offline while the device converts its data in place.\n- `syncing`: The device is synchronizing the account with the Microsoft Graph API.\n- `migrated`: The migration completed successfully.\n- `skipped`: The account has no data to convert, so the migration can't run.\n- `failed`: The migration failed, and the device re-downloads the account's data."
+                }
+              ],
+              "supportedOS": {
+                "iOS": {
+                  "introduced": "n/a"
+                },
+                "macOS": {
+                  "introduced": "27.3"
+                },
+                "visionOS": {
+                  "introduced": "n/a"
+                }
+              }
+            },
+            {
+              "key": "graph-support",
+              "title": "Graph support",
+              "type": "\u003cstring\u003e",
+              "presence": "optional",
+              "rangelist": [
+                "unknown",
+                "supported",
+                "unsupported"
+              ],
+              "content": "Indicates if the account's mailbox supports the Microsoft Graph API. This key is present only for an account that uses Exchange Web Services. The support has the following values:\n\n- `unknown`: The device hasn't classified the mailbox.\n- `supported`: The mailbox supports the Microsoft Graph API.\n- `unsupported`: The mailbox doesn't support the Microsoft Graph API.\n\nThe device can reclassify a mailbox later, so `unsupported` isn't permanent.",
+              "supportedOS": {
+                "iOS": {
+                  "introduced": "n/a"
+                },
+                "macOS": {
+                  "introduced": "27.3"
+                },
+                "visionOS": {
+                  "introduced": "n/a"
+                }
+              }
+            },
+            {
               "key": "hostname",
               "title": "Account hostname",
               "type": "\u003cstring\u003e",

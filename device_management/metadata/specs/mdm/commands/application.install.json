@@ -61,7 +61,7 @@
             1
           ],
           "default": 0,
-          "content": "The app's purchase type, which must be one of the following values:\n\n- `0`: Free apps and Legacy Volume Purchase Program (VPP) with a redemption code. This option is only available in iOS.\n- `1`: Volume Purchase Program (VPP) app assignment.\n\nSet this value to `1` to install first-party apps without user login to the iTunes Store, such as Mail or Safari, or to install an iOS app with user enrollment."
+          "content": "The app's purchase type, which must be one of the following values:\n\n- `0`: Free apps and Legacy Volume Purchase Program (VPP) with a redemption code. This option is only available in iOS.\n- `1`: Volume Purchase Program (VPP) app assignment.\n\nSet this value to `1` to install first-party apps without user login to the iTunes Store, such as Mail or Safari, or to install an iOS app with user enrollment.\n\nPurchase method `0` remains supported for regions where app licensing isn't available, but it should generally be avoided as it relies on the user's personal purchase history."
         }
       ],
       "supportedOS": {
